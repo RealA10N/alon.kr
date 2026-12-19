@@ -4,9 +4,8 @@
 
 <script lang="ts">
 	import Metadata from '$lib/Metadata.svelte';
-	import PostCard from '$lib/PostCard.svelte';
+	import PostList from '$lib/PostList.svelte';
 	import ShortTakes from '$lib/ShortTakes.svelte';
-	import { toTaglist } from '$src/lib/interfaces/post.js';
 	export let data;
 </script>
 
@@ -30,14 +29,7 @@
 
 <h2 class="mt-12 mb-0 border-b-2 pb-2 border-zinc-800 dark:border-zinc-200">Posts</h2>
 
-{#each data.posts as post}
-	<PostCard
-		title={post.title}
-		description={post.description}
-		tags={toTaglist(post)}
-		href={post.url}
-	/>
-{/each}
+<PostList posts={data.posts} />
 
 {#if data.takes.length > 0}
 	<ShortTakes posts={data.takes} />
