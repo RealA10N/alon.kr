@@ -82,9 +82,4 @@
 			</li>
 		{/each}
 	</ol>
-
-	<div class="mt-3 text-right">
-		<a href={BLUESKY_PROFILE_URL} class="text-zinc-800 dark:text-zinc-200">All posts on Bluesky →</a
-		>
-	</div>
 </section>
