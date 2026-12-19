@@ -1,8 +1,10 @@
 import moment from 'moment';
 import type { PageServerLoad } from './$types';
 import type { Post } from '$lib/interfaces/post';
+import { getRecentPosts } from '$lib/bluesky/feed';
 
-export const prerender = true;
+// Rendered per request (not prerendered) so new Bluesky posts show up without a redeploy.
+export const prerender = false;
 
 function globToUrl(glob: string) {
 	const sections = glob.split('/');
@@ -34,5 +36,6 @@ export const _getPublishedPosts = async () => {
 };
 
 export const load = (async () => {
-	return { posts: await _getPublishedPosts() };
+	const [posts, takes] = await Promise.all([_getPublishedPosts(), getRecentPosts(5)]);
+	return { posts, takes };
 }) satisfies PageServerLoad;
